@@ -12,15 +12,15 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 ## 🔭 Now building
 <!--START_SECTION:now-->
 - 🔒 **kg-ledger** — Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX.  
-  <sub>`Python` · pushed 3 days ago · 7 open issues</sub>
+  <sub>`Python` · pushed 4 days ago · 7 open issues</sub>
 - **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.  
-  <sub>`Python` · pushed 3 days ago · 6 open issues</sub>
+  <sub>`Python` · pushed 4 days ago · 6 open issues</sub>
 - 🔒 **ohm-contxt** — context layer philosophy  
-  <sub>`Python` · pushed 3 days ago · 4 open issues</sub>
+  <sub>`Python` · pushed 4 days ago · 4 open issues</sub>
 - 🔒 **sys1-hub** — system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses  
-  <sub>`Python` · pushed 5 days ago · 5 open issues</sub>
+  <sub>`Python` · pushed 6 days ago · 5 open issues</sub>
 - 🔒 **pii-redactor** — Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports.  
-  <sub>`Python` · pushed 6 days ago · 6 open issues</sub>
+  <sub>`Python` · pushed 7 days ago · 6 open issues</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
@@ -77,4 +77,4 @@ Bicep       ░░░░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-01 06:40 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-02 06:38 UTC.<!--END_SECTION:updated--></sub></p>
