@@ -11,21 +11,21 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## 🔭 Now building
 <!--START_SECTION:now-->
-- 🔒 **sys1-hub** — system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses  
-  <sub>`Python` · pushed 20h ago · 6 open issues</sub>
+- 🔒 **z0ey-bot**  
+  <sub>`Shell` · pushed 1h ago · 2 open issues</sub>
 - 🔒 **kg-ledger** — Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX.  
-  <sub>`Python` · pushed 5 days ago · 7 open issues</sub>
+  <sub>`Python` · pushed 1h ago · 4 open issues</sub>
 - **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.  
-  <sub>`Python` · pushed 5 days ago · 6 open issues</sub>
+  <sub>`Python` · pushed 1h ago · 6 open issues</sub>
+- 🔒 **sys1-hub** — system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses  
+  <sub>`Python` · pushed 7h ago · 6 open issues</sub>
 - 🔒 **ohm-contxt** — context layer philosophy  
-  <sub>`Python` · pushed 5 days ago · 4 open issues</sub>
-- 🔒 **pii-redactor** — Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports.  
-  <sub>`Python` · pushed 8 days ago · 6 open issues</sub>
+  <sub>`Python` · pushed 6 days ago · 4 open issues</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
 <!--START_SECTION:summary-->
-**14** repos · **3** public · **11** private · **9** active this month · **77** commits in the last 30 days · most used: **Python**
+**14** repos · **3** public · **11** private · **9** active this month · **84** commits in the last 30 days · most used: **Python**
 <!--END_SECTION:summary-->
 
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
@@ -34,12 +34,12 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 <!--START_SECTION:projects-->
 | Project | About | Lang | Last push | Status |
 |---|---|---|---|---|
-| 🔒 **sys1-hub** | system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses | Python | 2026-12-02 | 🟢 active |
-| 🔒 **kg-ledger** | Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX. | Python | 2026-11-27 | 🟢 active |
-| **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-11-27 | 🟢 active |
+| 🔒 **z0ey-bot** |  | Shell | 2026-12-04 | 🟢 active |
+| 🔒 **kg-ledger** | Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX. | Python | 2026-12-04 | 🟢 active |
+| **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-04 | 🟢 active |
+| 🔒 **sys1-hub** | system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses | Python | 2026-12-03 | 🟢 active |
 | 🔒 **ohm-contxt** | context layer philosophy | Python | 2026-11-27 | 🟢 active |
 | 🔒 **pii-redactor** | Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports. | Python | 2026-11-24 | 🟢 active |
-| 🔒 **z0ey-bot** |  | Shell | 2026-11-23 | 🟢 active |
 | 🔒 **go-cart-prj** | Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning. | Python | 2026-11-22 | 🟢 active |
 | 🔒 **vllm_llama** | Dockerized vLLM stacks serving Muse and Qwen models as OpenAI-compatible endpoints on one RTX A6000, plus MCP research services. | Python | 2026-11-21 | 🟢 active |
 | 🔒 **zllama** | z llama cpp |  | 2026-11-19 | 🟢 active |
@@ -52,27 +52,27 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## ⚡ Recent activity
 <!--START_SECTION:activity-->
+- `2026-12-04` 🔒 **kg-ledger** · chore(standards): adopt repo-template 0.7.0 with the taxonomy pack
+- `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [list](https://github.com/bennwitt/repo-template/commit/09949512afa866dee2b7da705fc11460dfe50948)
+- `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [fix: honor uv_build module-root and module-name when scaffolding](https://github.com/bennwitt/repo-template/commit/cc27ac516a7d6b9dc962d4f5c6ceb3b9f5881aa0)
+- `2026-12-04` 🔒 **kg-ledger** · build(deps): move to langgraph 1.2.24 and langchain-core 1.8.5; bound t…
+- `2026-12-04` 🔒 **kg-ledger** · feat(retrieval): add an opt-in ranked expansion strategy
+- `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add taxonomy and neo4j packs and extend knowledge-graph](https://github.com/bennwitt/repo-template/commit/afc9a16742e35e35bcdbb36add9a6819a0151fb1)
 - `2026-11-21` 🔒 **ohm-contxt** · feat: add vector, RAG, and persona administration (#7)
 - `2026-11-21` 🔒 **ohm-contxt** · feat: deliver Contxt knowledge agent and reproducible deployments (#6)
-- `2026-11-20` 🔒 **ohm-contxt** · chore(repo-template): Ignore local kg-ledger clone and update template …
-- `2026-11-19` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add the pragmatic-design pack with the 72% plan skill](https://github.com/bennwitt/repo-template/commit/867459102b3c28fdac80a8a47ef07dec31bcd8d5)
-- `2026-11-19` 🔒 **sys1-hub** · feat(hub): add bounded optimization and model evaluation evidence
-- `2026-11-19` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add optional UX design skill pack](https://github.com/bennwitt/repo-template/commit/f44635c1c21a80449260cad84510458c67af0f7b)
-- `2026-11-19` 🔒 **sys1-hub** · feat(hub): implement Phases 1-4 with authenticated REST and MCP
-- `2026-11-19` 🔒 **zllama** · first commit
 <!--END_SECTION:activity-->
 
 ## 🧰 Languages
 <!--START_SECTION:languages-->
 ```text
-Python      ████████████████████░░░░   82.1%
-JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░    9.4%
+Python      ████████████████████░░░░   82.4%
+JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░    9.2%
 Shell       █░░░░░░░░░░░░░░░░░░░░░░░    3.0%
-TypeScript  █░░░░░░░░░░░░░░░░░░░░░░░    2.6%
-PowerShell  ░░░░░░░░░░░░░░░░░░░░░░░░    1.4%
+TypeScript  █░░░░░░░░░░░░░░░░░░░░░░░    2.5%
+PowerShell  ░░░░░░░░░░░░░░░░░░░░░░░░    1.3%
 Bicep       ░░░░░░░░░░░░░░░░░░░░░░░░    0.6%
 ```
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-03 06:40 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-04 06:29 UTC.<!--END_SECTION:updated--></sub></p>
