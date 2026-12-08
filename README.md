@@ -11,21 +11,21 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## 🔭 Now building
 <!--START_SECTION:now-->
-- 🔒 **go-cart-prj** — Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning.  
-  <sub>`Python` · pushed 9h ago · 2 open issues</sub>
-- 🔒 **kg-ledger** — Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX.  
-  <sub>`Python` · pushed yesterday</sub>
 - 🔒 **z0ey-bot**  
-  <sub>`Python` · pushed yesterday</sub>
+  <sub>`Python` · pushed 8h ago · 6 open issues</sub>
+- 🔒 **go-cart-prj** — Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning.  
+  <sub>`Python` · pushed yesterday · 2 open issues</sub>
+- 🔒 **kg-ledger** — Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX.  
+  <sub>`Python` · pushed 2 days ago</sub>
 - 🔒 **vllm_llama** — Dockerized vLLM stacks serving Muse and Qwen models as OpenAI-compatible endpoints on one RTX A6000, plus MCP research services.  
-  <sub>`Python` · pushed yesterday · 6 open issues</sub>
+  <sub>`Python` · pushed 2 days ago · 6 open issues</sub>
 - **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.  
-  <sub>`Python` · pushed 2 days ago · 2 open issues</sub>
+  <sub>`Python` · pushed 3 days ago · 2 open issues</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
 <!--START_SECTION:summary-->
-**14** repos · **3** public · **11** private · **9** active this month · **246** commits in the last 30 days · most used: **Python**
+**14** repos · **3** public · **11** private · **9** active this month · **254** commits in the last 30 days · most used: **Python**
 <!--END_SECTION:summary-->
 
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
@@ -34,9 +34,9 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 <!--START_SECTION:projects-->
 | Project | About | Lang | Last push | Status |
 |---|---|---|---|---|
+| 🔒 **z0ey-bot** |  | Python | 2026-12-07 | 🟢 active |
 | 🔒 **go-cart-prj** | Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning. | Python | 2026-12-06 | 🟢 active |
 | 🔒 **kg-ledger** | Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX. | Python | 2026-12-06 | 🟢 active |
-| 🔒 **z0ey-bot** |  | Python | 2026-12-05 | 🟢 active |
 | 🔒 **vllm_llama** | Dockerized vLLM stacks serving Muse and Qwen models as OpenAI-compatible endpoints on one RTX A6000, plus MCP research services. | Python | 2026-12-05 | 🟢 active |
 | **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-04 | 🟢 active |
 | 🔒 **ohm-contxt** | context layer philosophy | Python | 2026-12-04 | 🟢 active |
@@ -52,12 +52,12 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## ⚡ Recent activity
 <!--START_SECTION:activity-->
+- `2026-12-07` 🔒 **z0ey-bot** · Record signed-in screenshot and scanned PDF results
+- `2026-12-07` 🔒 **z0ey-bot** · Retain the visible label and value for independent visual review
+- `2026-12-07` 🔒 **z0ey-bot** · Read saved images and scanned pages through pinned capture models
 - `2026-12-06` 🔒 **kg-ledger** · feat: settle readings of an image's text that disagree with a second re…
 - `2026-12-06` 🔒 **kg-ledger** · feat: read the text of an image a second time in enlarged pieces
 - `2026-12-06` 🔒 **kg-ledger** · feat: let the owner's form say whose an image is and where it was taken
-- `2026-12-05` 🔒 **z0ey-bot** · Record verified Mac capture-search retrieval and restored model residen…
-- `2026-12-05` 🔒 **z0ey-bot** · Fit dense browser observations to the local model reading context
-- `2026-12-05` 🔒 **z0ey-bot** · Record both verified Mac visual readers and provide the embedding preset
 - `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [list](https://github.com/bennwitt/repo-template/commit/09949512afa866dee2b7da705fc11460dfe50948)
 - `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [fix: honor uv_build module-root and module-name when scaffolding](https://github.com/bennwitt/repo-template/commit/cc27ac516a7d6b9dc962d4f5c6ceb3b9f5881aa0)
 - `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add taxonomy and neo4j packs and extend knowledge-graph](https://github.com/bennwitt/repo-template/commit/afc9a16742e35e35bcdbb36add9a6819a0151fb1)
@@ -66,7 +66,7 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 ## 🧰 Languages
 <!--START_SECTION:languages-->
 ```text
-Python      ████████████████████░░░░   84.9%
+Python      ████████████████████░░░░   85.0%
 JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░    7.9%
 Shell       █░░░░░░░░░░░░░░░░░░░░░░░    2.7%
 TypeScript  █░░░░░░░░░░░░░░░░░░░░░░░    2.2%
@@ -76,4 +76,4 @@ Bicep       ░░░░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-07 06:38 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-08 06:28 UTC.<!--END_SECTION:updated--></sub></p>
