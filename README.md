@@ -12,20 +12,20 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 ## 🔭 Now building
 <!--START_SECTION:now-->
 - **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.  
-  <sub>`Python` · pushed 3h ago · 2 open issues</sub>
+  <sub>`Python` · pushed 9h ago · 2 open issues</sub>
+- 🔒 **sys1-hub** — system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses  
+  <sub>`Python` · pushed 20h ago · 6 open issues</sub>
 - 🔒 **pii-redactor** — Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports.  
-  <sub>`Python` · pushed 19h ago · 6 open issues</sub>
-- 🔒 **z0ey-bot**  
   <sub>`Python` · pushed yesterday · 6 open issues</sub>
+- 🔒 **z0ey-bot**  
+  <sub>`Python` · pushed 2 days ago · 6 open issues</sub>
 - 🔒 **go-cart-prj** — Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning.  
-  <sub>`Python` · pushed 2 days ago · 2 open issues</sub>
-- 🔒 **kg-ledger** — Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX.  
-  <sub>`Python` · pushed 3 days ago</sub>
+  <sub>`Python` · pushed 3 days ago · 2 open issues</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
 <!--START_SECTION:summary-->
-**14** repos · **3** public · **11** private · **9** active this month · **256** commits in the last 30 days · most used: **Python**
+**14** repos · **3** public · **11** private · **9** active this month · **258** commits in the last 30 days · most used: **Python**
 <!--END_SECTION:summary-->
 
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
@@ -35,13 +35,13 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 | Project | About | Lang | Last push | Status |
 |---|---|---|---|---|
 | **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-09 | 🟢 active |
+| 🔒 **sys1-hub** | system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses | Python | 2026-12-09 | 🟢 active |
 | 🔒 **pii-redactor** | Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports. | Python | 2026-12-08 | 🟢 active |
 | 🔒 **z0ey-bot** |  | Python | 2026-12-07 | 🟢 active |
 | 🔒 **go-cart-prj** | Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning. | Python | 2026-12-06 | 🟢 active |
 | 🔒 **kg-ledger** | Evidence-anchored knowledge graphs from text: closed-vocabulary extraction, entity resolution, an eval harness, and an Azure admin UX. | Python | 2026-12-06 | 🟢 active |
 | 🔒 **vllm_llama** | Dockerized vLLM stacks serving Muse and Qwen models as OpenAI-compatible endpoints on one RTX A6000, plus MCP research services. | Python | 2026-12-05 | 🟢 active |
 | 🔒 **ohm-contxt** | context layer philosophy | Python | 2026-12-04 | 🟢 active |
-| 🔒 **sys1-hub** | system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses | Python | 2026-12-03 | 🟢 active |
 | 🔒 **zllama** | z llama cpp |  | 2026-11-19 | 🟢 active |
 | 🔒 **z0e_surf** | Zoe Surf: governed multimodal agent platform with an MCP tool registry, permission gateway, and Playwright-first browsing on vLLM-served models. | Python | 2026-09-17 | 🟡 recent |
 | **[cityPrinter3d](https://github.com/bennwitt/cityPrinter3d)** | Turn any patch of the real world into a 3D-printable city — straight from OpenStreetMap | Python | 2026-06-19 | ⚪ quiet |
@@ -52,6 +52,7 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## ⚡ Recent activity
 <!--START_SECTION:activity-->
+- `2026-12-09` **[repo-template](https://github.com/bennwitt/repo-template)** · [Add Copilot and Azure DevOps machine setup profile](https://github.com/bennwitt/repo-template/commit/5e72415c069a0f4f24c7e2a9b7806c201496d5b9)
 - `2026-12-09` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add opt-in GitHub Copilot support for VS Code](https://github.com/bennwitt/repo-template/commit/b73f725cbae48c8e6f57094cb70818ca9766e061)
 - `2026-12-07` 🔒 **z0ey-bot** · Record signed-in screenshot and scanned PDF results
 - `2026-12-07` 🔒 **z0ey-bot** · Retain the visible label and value for independent visual review
@@ -60,14 +61,13 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 - `2026-12-06` 🔒 **kg-ledger** · feat: read the text of an image a second time in enlarged pieces
 - `2026-12-06` 🔒 **kg-ledger** · feat: let the owner's form say whose an image is and where it was taken
 - `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [list](https://github.com/bennwitt/repo-template/commit/09949512afa866dee2b7da705fc11460dfe50948)
-- `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [fix: honor uv_build module-root and module-name when scaffolding](https://github.com/bennwitt/repo-template/commit/cc27ac516a7d6b9dc962d4f5c6ceb3b9f5881aa0)
 <!--END_SECTION:activity-->
 
 ## 🧰 Languages
 <!--START_SECTION:languages-->
 ```text
 Python      ████████████████████░░░░   85.0%
-JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░    7.9%
+JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░    7.8%
 Shell       █░░░░░░░░░░░░░░░░░░░░░░░    2.7%
 TypeScript  █░░░░░░░░░░░░░░░░░░░░░░░    2.2%
 PowerShell  ░░░░░░░░░░░░░░░░░░░░░░░░    1.2%
@@ -76,4 +76,4 @@ Bicep       ░░░░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-09 06:34 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-10 06:35 UTC.<!--END_SECTION:updated--></sub></p>
