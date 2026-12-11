@@ -12,20 +12,20 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 ## 🔭 Now building
 <!--START_SECTION:now-->
 - **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.  
-  <sub>`Python` · pushed 9h ago · 2 open issues</sub>
+  <sub>`Python` · pushed 13h ago · 2 open issues</sub>
 - 🔒 **sys1-hub** — system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses  
-  <sub>`Python` · pushed 20h ago · 6 open issues</sub>
-- 🔒 **pii-redactor** — Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports.  
   <sub>`Python` · pushed yesterday · 6 open issues</sub>
-- 🔒 **z0ey-bot**  
+- 🔒 **pii-redactor** — Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports.  
   <sub>`Python` · pushed 2 days ago · 6 open issues</sub>
+- 🔒 **z0ey-bot**  
+  <sub>`Python` · pushed 3 days ago · 6 open issues</sub>
 - 🔒 **go-cart-prj** — Design project for a single-seat square-tube pavement kart: source analysis, discovery docs, and build planning.  
-  <sub>`Python` · pushed 3 days ago · 2 open issues</sub>
+  <sub>`Python` · pushed 4 days ago · 2 open issues</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
 <!--START_SECTION:summary-->
-**14** repos · **3** public · **11** private · **9** active this month · **258** commits in the last 30 days · most used: **Python**
+**14** repos · **3** public · **11** private · **9** active this month · **260** commits in the last 30 days · most used: **Python**
 <!--END_SECTION:summary-->
 
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
@@ -34,7 +34,7 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 <!--START_SECTION:projects-->
 | Project | About | Lang | Last push | Status |
 |---|---|---|---|---|
-| **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-09 | 🟢 active |
+| **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-10 | 🟢 active |
 | 🔒 **sys1-hub** | system1 hub returns one or both generated system1 prompts static and dynamic and system1 responses | Python | 2026-12-09 | 🟢 active |
 | 🔒 **pii-redactor** | Dockerized Gradio app that masks CSV-listed PII in PDFs using OCR, fuzzy and phone-aware matching, and audit reports. | Python | 2026-12-08 | 🟢 active |
 | 🔒 **z0ey-bot** |  | Python | 2026-12-07 | 🟢 active |
@@ -52,6 +52,7 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 ## ⚡ Recent activity
 <!--START_SECTION:activity-->
+- `2026-12-10` **[repo-template](https://github.com/bennwitt/repo-template)** · [Support Azure Repos hosting for Copilot projects](https://github.com/bennwitt/repo-template/commit/5c445b1a55fd7e41b17cfa1779ae1547a5ac4a0b)
 - `2026-12-09` **[repo-template](https://github.com/bennwitt/repo-template)** · [Add Copilot and Azure DevOps machine setup profile](https://github.com/bennwitt/repo-template/commit/5e72415c069a0f4f24c7e2a9b7806c201496d5b9)
 - `2026-12-09` **[repo-template](https://github.com/bennwitt/repo-template)** · [feat: add opt-in GitHub Copilot support for VS Code](https://github.com/bennwitt/repo-template/commit/b73f725cbae48c8e6f57094cb70818ca9766e061)
 - `2026-12-07` 🔒 **z0ey-bot** · Record signed-in screenshot and scanned PDF results
@@ -60,7 +61,6 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 - `2026-12-06` 🔒 **kg-ledger** · feat: settle readings of an image's text that disagree with a second re…
 - `2026-12-06` 🔒 **kg-ledger** · feat: read the text of an image a second time in enlarged pieces
 - `2026-12-06` 🔒 **kg-ledger** · feat: let the owner's form say whose an image is and where it was taken
-- `2026-12-04` **[repo-template](https://github.com/bennwitt/repo-template)** · [list](https://github.com/bennwitt/repo-template/commit/09949512afa866dee2b7da705fc11460dfe50948)
 <!--END_SECTION:activity-->
 
 ## 🧰 Languages
@@ -76,4 +76,4 @@ Bicep       ░░░░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-10 06:35 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>🔒 marks a private repo, listed without a link. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-11 06:34 UTC.<!--END_SECTION:updated--></sub></p>
