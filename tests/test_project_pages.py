@@ -80,7 +80,7 @@ class ProjectPageTests(unittest.TestCase):
             outputs, _, warnings = self.prepare(opt_in=json.dumps([ENTRY["label"]]))
         self.assertEqual(warnings, 0)
         self.assertIn("A new reviewed overview.", outputs[self.directory / "reviewed-project.md"])
-        self.assertIn("No newer repository push", outputs[self.directory / "reviewed-project.md"])
+        self.assertIn("No newer default-branch change", outputs[self.directory / "reviewed-project.md"])
         self.assertIn("A new reviewed overview.", outputs[self.directory / "catalog.json"])
         args = api.call_args.args[0]
         self.assertTrue(args[-1].endswith("/contents/.github/portfolio-public.json"))
@@ -100,6 +100,17 @@ class ProjectPageTests(unittest.TestCase):
                 self.assertEqual(warnings, 1)
                 self.assertIn(ENTRY["overview"], out[self.directory / "reviewed-project.md"])
                 self.assertNotIn(self.directory / "catalog.json", out)
+
+    def test_export_only_commit_does_not_make_review_stale(self):
+        self.private["defaultBranchRef"]["target"].update(committedDate="2026-12-27T01:30:00Z",exportHistory={"nodes":[{"committedDate":"2026-12-27T01:30:00Z"}]})
+        new = dict(ENTRY, overview="A reviewed export.", reviewed_at="2026-12-27T01:00:00Z", publish=True)
+        with patch.object(pages.subprocess,"run",return_value=response(new)):
+            out, _, _ = self.prepare(opt_in=json.dumps([ENTRY["label"]]))
+        self.assertIn("No newer default-branch change",out[self.directory/"reviewed-project.md"])
+        self.private["defaultBranchRef"]["target"]["committedDate"]="2026-12-27T02:00:00Z"
+        with patch.object(pages.subprocess,"run",return_value=response(new)):
+            out, _, _ = self.prepare(opt_in=json.dumps([ENTRY["label"]]))
+        self.assertIn("pending a reviewed public export",out[self.directory/"reviewed-project.md"])
 
     def test_unavailable_export_retains_last_review(self):
         with patch.object(pages.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="private error")):

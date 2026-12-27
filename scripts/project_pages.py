@@ -142,7 +142,7 @@ def mermaid(edges):
     return "\n".join(lines)
 
 
-def page(entry, repo, featured, commits, now, login):
+def page(entry, repo, featured, commits, now, login, export_verified=False):
     label = entry["label"]
     private = repo["isPrivate"]
     pushed = repo.get("pushedAt")
@@ -150,12 +150,21 @@ def page(entry, repo, featured, commits, now, login):
                 f"last repository push {(pushed or 'unknown')[:10]}")
     status = "Currently featured in the Baker’s Dozen." if featured else "Previously reviewed; not currently in the top 13."
     try:
-        changed = pushed and datetime.fromisoformat(pushed.replace("Z", "+00:00")) > timestamp(entry["reviewed_at"])
+        target = (repo.get("defaultBranchRef") or {}).get("target") or {}
+        source_date = target.get("committedDate") or pushed
+        anchor = timestamp(entry["reviewed_at"])
+        # A freshly reviewed export may itself be committed after its review timestamp.
+        # Use the latest path commit only when the export was actually fetched and validated.
+        if export_verified:
+            nodes = (target.get("exportHistory") or {}).get("nodes") or []
+            if nodes and nodes[0].get("committedDate"):
+                anchor = max(anchor, datetime.fromisoformat(nodes[0]["committedDate"].replace("Z", "+00:00")))
+        changed = source_date and datetime.fromisoformat(source_date.replace("Z", "+00:00")) > anchor
     except ValueError:
         changed = True
-    freshness = ("Source repository activity occurred after the last narrative review; "
+    freshness = ("Source repository activity occurred after the last narrative review or validated export; "
                  "architecture changes are pending a reviewed public export.") if changed else (
-                     "No newer repository push was observed after the narrative review.")
+                     "No newer default-branch change was observed after the narrative review or validated export.")
     visibility = "Private source repository; only this reviewed overview is public." if private else "Public source repository."
     link = ""
     if not private:
@@ -196,16 +205,18 @@ def prepare_pages(root, repos, approved, shortlist, count_commits, now, login, o
         repo = by_name.get(name)
         if not repo:
             raise PortfolioInvalid("approved dossier missing from inventory")
+        export_verified = False
         if entry["label"] in enabled:
             try:
                 entry = fetch_export(login, name, entry, now)
+                export_verified = True
             except PortfolioInvalid:
                 # Preserve the last reviewed narrative. Never log repo identity or response.
                 warnings += 1
         refreshed.append(entry)
         slug = entry["slug"]
         links[entry["label"]] = f"portfolio/{slug}.md"
-        pages[directory / f"{slug}.md"] = page(entry, repo, name in top, count_commits(repo), now, login)
+        pages[directory / f"{slug}.md"] = page(entry, repo, name in top, count_commits(repo), now, login, export_verified)
         if name in top:
             icon = "🔒 " if repo["isPrivate"] else ""
             index.append((top[name], f"| {icon}[{entry['label']}]({slug}.md) | {entry['overview']} | {count_commits(repo)} |"))

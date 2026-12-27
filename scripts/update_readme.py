@@ -32,7 +32,7 @@ query($endCursor: String, $since: GitTimestamp!) {
         name isPrivate isArchived isFork pushedAt description url
         primaryLanguage { name }
         languages(first:100) { edges { size node { name } } pageInfo { hasNextPage } }
-        defaultBranchRef { target { ... on Commit { history(since:$since) { totalCount } } } }
+        defaultBranchRef { target { ... on Commit { committedDate history(since:$since) { totalCount } exportHistory:history(first:1,path:".github/portfolio-public.json") { nodes { committedDate } } } } }
       }
     }
   }
