@@ -55,20 +55,14 @@ def gh(path: str, paginate: bool = False):
 
 
 def fetch_repos() -> list[dict]:
-    """Owned repos, private ones included when the token can see them."""
-    try:
-        repos = gh("user/repos?affiliation=owner&per_page=100&sort=pushed", paginate=True)
-        scope = "owner"
-    except RuntimeError as err:
-        # GITHUB_TOKEN from Actions cannot call /user; fall back to public data.
-        print(f"owner view unavailable ({err}); falling back to public repos", file=sys.stderr)
-        repos = gh(f"users/{LOGIN}/repos?type=owner&per_page=100&sort=pushed", paginate=True)
-        scope = "public"
+    """Only public owned repositories belong on the public profile."""
+    repos = gh(f"users/{LOGIN}/repos?type=owner&per_page=100&sort=pushed", paginate=True)
     repos = [
         r for r in repos
-        if not r.get("fork") and not r.get("archived") and r["name"] not in EXCLUDE
+        if r.get("private") is False and not r.get("fork") and not r.get("archived")
+        and r["name"] not in EXCLUDE
     ]
-    print(f"repos: {len(repos)} ({scope} view)", file=sys.stderr)
+    print(f"repos: {len(repos)} (public view)", file=sys.stderr)
     return repos
 
 
@@ -127,8 +121,6 @@ def md_escape(text: str) -> str:
 
 
 def repo_link(repo: dict) -> str:
-    if repo["private"]:
-        return f"🔒 **{repo['name']}**"
     return f"**[{repo['name']}]({repo['html_url']})**"
 
 
@@ -149,7 +141,7 @@ def build_now(repos: list[dict]) -> str:
                 if r.get("open_issues_count") else None]
         meta = " · ".join(b for b in bits if b)
         desc = md_escape(r.get("description") or "")
-        lines.append(f"- {repo_link(r)}" + (f" — {desc}" if desc else "") + f"  \n  <sub>{meta}</sub>")
+        lines.append(f"- {repo_link(r)}" + (f" — {desc}" if desc else "") + f"<br>\n  <sub>{meta}</sub>")
     return "\n".join(lines) if lines else "_Nothing public to show yet._"
 
 
@@ -183,12 +175,8 @@ def build_activity(commits: list[tuple[datetime, dict, dict]]) -> str:
     lines = []
     for ts, repo, commit in recent:
         msg = md_escape(first_line(commit["commit"]["message"]))
-        if repo["private"]:
-            where = f"🔒 **{repo['name']}**"
-            what = msg
-        else:
-            where = f"**[{repo['name']}]({repo['html_url']})**"
-            what = f"[{msg}]({commit['html_url']})"
+        where = f"**[{repo['name']}]({repo['html_url']})**"
+        what = f"[{msg}]({commit['html_url']})"
         lines.append(f"- `{ts.strftime('%Y-%m-%d')}` {where} · {what}")
     return "\n".join(lines)
 
@@ -210,12 +198,10 @@ def build_languages(totals: dict[str, int]) -> str:
 
 
 def build_summary(repos: list[dict], commit_count: int, totals: dict[str, int]) -> str:
-    public = sum(not r["private"] for r in repos)
-    private = len(repos) - public
     top_lang = max(totals, key=totals.get) if totals else "n/a"
     active = sum((NOW - parse_ts(r["pushed_at"])).days < 30 for r in repos)
     return (
-        f"**{len(repos)}** repos · **{public}** public · **{private}** private · "
+        f"**{len(repos)}** public repo{'s' if len(repos) != 1 else ''} · "
         f"**{active}** active this month · **{commit_count}** commits in the last "
         f"{COMMIT_WINDOW_DAYS} days · most used: **{top_lang}**"
     )
