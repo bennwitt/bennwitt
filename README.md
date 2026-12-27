@@ -41,15 +41,15 @@ The projects below span independent components and experiments rather than one m
 
 ## 🔭 Now building
 <!--START_SECTION:now-->
-- 🔒 **Z0ey** — Self-hosted chat and agentic research workspace with evidence collection and verification.<br>
+- 🔒 **[Z0ey](portfolio/z0ey.md)** — Self-hosted chat and agentic research workspace with evidence collection and verification.<br>
   <sub>282 commits in 30 days · last push 2026-12-21</sub>
-- 🔒 **Bot Hub** — Local model fleet management, deployment profiles and service telemetry.<br>
+- 🔒 **[Bot Hub](portfolio/bot-hub.md)** — Local model fleet management, deployment profiles and service telemetry.<br>
   <sub>140 commits in 30 days · last push 2026-12-25</sub>
-- 🔒 **d0zoh Projects** — Shared configuration, integration standards and model lifecycle tooling across the ecosystem.<br>
+- 🔒 **[d0zoh Projects](portfolio/d0zoh-projects.md)** — Shared configuration, integration standards and model lifecycle tooling across the ecosystem.<br>
   <sub>61 commits in 30 days · last push 2026-12-26</sub>
-- **[Repo Template](https://github.com/bennwitt/repo-template)** — Python project scaffolding, agent skills, development standards and reproducible workflows.<br>
+- **[Repo Template](portfolio/repo-template.md)** — Python project scaffolding, agent skills, development standards and reproducible workflows.<br>
   <sub>49 commits in 30 days · last push 2026-12-25</sub>
-- 🔒 **Knowledge Graph Ledger** — Evidence-grounded knowledge graphs, entity resolution and extraction evaluation.<br>
+- 🔒 **[Knowledge Graph Ledger](portfolio/knowledge-graph-ledger.md)** — Evidence-grounded knowledge graphs, entity resolution and extraction evaluation.<br>
   <sub>39 commits in 30 days · last push 2026-12-17</sub>
 <!--END_SECTION:now-->
 
@@ -61,22 +61,24 @@ The projects below span independent components and experiments rather than one m
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
 
 ## 📦 Projects — The Baker’s Dozen
+
+[Explore the individual architecture and workflow dossiers →](portfolio/README.md)
 <!--START_SECTION:projects-->
 | Project | About | Lang | Commits (30d) | Last push |
 |---|---|---|---:|---|
-| 🔒 **Z0ey** | Self-hosted chat and agentic research workspace with evidence collection and verification. | Python | 282 | 2026-12-21 |
-| 🔒 **Bot Hub** | Local model fleet management, deployment profiles and service telemetry. | Python | 140 | 2026-12-25 |
-| 🔒 **d0zoh Projects** | Shared configuration, integration standards and model lifecycle tooling across the ecosystem. | Python | 61 | 2026-12-26 |
-| **[Repo Template](https://github.com/bennwitt/repo-template)** | Python project scaffolding, agent skills, development standards and reproducible workflows. | Python | 49 | 2026-12-25 |
-| 🔒 **Knowledge Graph Ledger** | Evidence-grounded knowledge graphs, entity resolution and extraction evaluation. | Python | 39 | 2026-12-17 |
-| 🔒 **Mac Bot Build** | Reproducible Apple Silicon development and AI-host provisioning. | Python | 21 | 2026-12-26 |
-| 🔒 **ZLlama** | Native llama.cpp server and model lifecycle management for local inference. | Python | 19 | 2026-12-17 |
-| 🔒 **BeautifulSoup MCP** | Structured web extraction, crawling and document capture for AI agents. | Python | 16 | 2026-12-26 |
-| 🔒 **Playwright MCP** | Controlled browser automation and browser-based evidence gathering. | Python | 15 | 2026-12-26 |
-| 🔒 **Stagehand MCP** | Natural-language browser automation with local models and structured extraction. | Python | 15 | 2026-12-26 |
-| 🔒 **Z0ey Browser MCP** | Shared human-and-agent browser sessions and controlled handoffs. | Python | 12 | 2026-12-17 |
-| 🔒 **System One Hub** | Service for developing and evaluating decision-model prompts and responses. | Python | 10 | 2026-12-17 |
-| 🔒 **X0X** | Single-assistant agent architecture with tool use, permissions and independent evidence verification. | Python | 7 | 2026-12-25 |
+| 🔒 **[Z0ey](portfolio/z0ey.md)** | Self-hosted chat and agentic research workspace with evidence collection and verification. | Python | 282 | 2026-12-21 |
+| 🔒 **[Bot Hub](portfolio/bot-hub.md)** | Local model fleet management, deployment profiles and service telemetry. | Python | 140 | 2026-12-25 |
+| 🔒 **[d0zoh Projects](portfolio/d0zoh-projects.md)** | Shared configuration, integration standards and model lifecycle tooling across the ecosystem. | Python | 61 | 2026-12-26 |
+| **[Repo Template](portfolio/repo-template.md)** | Python project scaffolding, agent skills, development standards and reproducible workflows. | Python | 49 | 2026-12-25 |
+| 🔒 **[Knowledge Graph Ledger](portfolio/knowledge-graph-ledger.md)** | Evidence-grounded knowledge graphs, entity resolution and extraction evaluation. | Python | 39 | 2026-12-17 |
+| 🔒 **[Mac Bot Build](portfolio/mac-bot-build.md)** | Reproducible Apple Silicon development and AI-host provisioning. | Python | 21 | 2026-12-26 |
+| 🔒 **[ZLlama](portfolio/zllama.md)** | Native llama.cpp server and model lifecycle management for local inference. | Python | 19 | 2026-12-17 |
+| 🔒 **[BeautifulSoup MCP](portfolio/beautifulsoup-mcp.md)** | Structured web extraction, crawling and document capture for AI agents. | Python | 16 | 2026-12-26 |
+| 🔒 **[Playwright MCP](portfolio/playwright-mcp.md)** | Controlled browser automation and browser-based evidence gathering. | Python | 15 | 2026-12-26 |
+| 🔒 **[Stagehand MCP](portfolio/stagehand-mcp.md)** | Natural-language browser automation with local models and structured extraction. | Python | 15 | 2026-12-26 |
+| 🔒 **[Z0ey Browser MCP](portfolio/z0ey-browser-mcp.md)** | Shared human-and-agent browser sessions and controlled handoffs. | Python | 12 | 2026-12-17 |
+| 🔒 **[System One Hub](portfolio/system-one-hub.md)** | Service for developing and evaluating decision-model prompts and responses. | Python | 10 | 2026-12-17 |
+| 🔒 **[X0X](portfolio/x0x.md)** | Single-assistant agent architecture with tool use, permissions and independent evidence verification. | Python | 7 | 2026-12-25 |
 <!--END_SECTION:projects-->
 
 ## ⚡ Recent activity
@@ -99,4 +101,4 @@ HTML         ░░░░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>Public and private project activity; private projects use reviewed descriptions and no repository links. This page refreshes daily when the private inventory is available. <!--START_SECTION:updated-->Last successful full refresh 2026-12-27 14:18 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>Public and private project activity; private projects use reviewed descriptions and no repository links. This page refreshes daily when the private inventory is available. <!--START_SECTION:updated-->Last successful full refresh 2026-12-27 22:28 UTC.<!--END_SECTION:updated--></sub></p>

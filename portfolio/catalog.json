@@ -1,0 +1,777 @@
+[
+  {
+    "label": "Z0ey",
+    "slug": "z0ey",
+    "overview": "A self-hosted research and chat workspace that turns an open-ended request into evidence-backed findings. Direct conversation and research-agent modes share a user interface and history.",
+    "design": "A multi-role researcher with explicit planning, evidence review and partial-result reporting. X0X explores a simpler successor architecture; this is the Z0ey design, not a claim that both are one product.",
+    "architecture": [
+      [
+        "User",
+        "OpenUI workspace"
+      ],
+      [
+        "OpenUI workspace",
+        "Chat model"
+      ],
+      [
+        "OpenUI workspace",
+        "FastAPI orchestrator"
+      ],
+      [
+        "FastAPI orchestrator",
+        "LangGraph research pod"
+      ],
+      [
+        "LangGraph research pod",
+        "Local inference"
+      ],
+      [
+        "LangGraph research pod",
+        "MCP browser and extraction"
+      ],
+      [
+        "LangGraph research pod",
+        "Evidence and verification"
+      ],
+      [
+        "OpenUI workspace",
+        "PostgreSQL history"
+      ],
+      [
+        "FastAPI orchestrator",
+        "PostgreSQL history"
+      ]
+    ],
+    "workflow": [
+      "Choose chat or research and describe the objective.",
+      "Research planning establishes evidence needs and success criteria.",
+      "The orchestrator calls local models and authorized tools, collecting evidence.",
+      "The verification stage assesses the result; incomplete work is reported as partial."
+    ],
+    "use_cases": [
+      "Investigate unfamiliar products or technical topics using source-backed evidence.",
+      "Work through browser-based research that requires follow-up and verification.",
+      "Keep ordinary chats and investigative work in one private workspace."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "LangChain",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "MCP",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Bot Hub",
+    "slug": "bot-hub",
+    "overview": "A local model operations console and connection registry for heterogeneous inference hosts. It separates observed runtime readiness from planned deployment profiles and makes model selection less dependent on static configuration.",
+    "design": "Offline-first configuration and observed inventory distinguish discovery from control. Runtime lifecycle operations are explicitly opted in; a registry entry alone does not prove inference readiness.",
+    "architecture": [
+      [
+        "Operator dashboard",
+        "Profile and registry service"
+      ],
+      [
+        "Profile and registry service",
+        "Observed inventory"
+      ],
+      [
+        "Observed inventory",
+        "llama.cpp hosts"
+      ],
+      [
+        "Observed inventory",
+        "vLLM hosts"
+      ],
+      [
+        "Observed inventory",
+        "Container telemetry"
+      ],
+      [
+        "Profile and registry service",
+        "Consumer discovery"
+      ],
+      [
+        "Consumer discovery",
+        "Agent and model clients"
+      ]
+    ],
+    "workflow": [
+      "Define model and pipeline profiles.",
+      "Collect permitted runtime and container observations.",
+      "Reconcile saved configuration with readiness evidence.",
+      "Expose qualified connection information to consumers; use separate controls for lifecycle changes."
+    ],
+    "use_cases": [
+      "Choose a compatible local model for a research or multimodal workload.",
+      "Inspect fleet readiness and resource telemetry before launching a task.",
+      "Save and compare profiles across heterogeneous self-hosted runtimes."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Pydantic",
+      "Jinja2",
+      "Docker Compose",
+      "llama.cpp",
+      "vLLM"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "d0zoh Projects",
+    "slug": "d0zoh-projects",
+    "overview": "A coordination and shared configuration layer across the independently developed local AI projects. It is a versioned home for model profile conventions, integration standards and change-management documentation.",
+    "design": "The workspace aligns independently owned services without requiring a monolithic deployment. Reviewed call profiles and shared standards let consumers evolve at their own pace.",
+    "architecture": [
+      [
+        "Model profile library",
+        "Shared conventions"
+      ],
+      [
+        "Shared conventions",
+        "Fleet configuration"
+      ],
+      [
+        "Shared conventions",
+        "Agent model routing"
+      ],
+      [
+        "Shared conventions",
+        "Mac model managers"
+      ],
+      [
+        "Integration standards",
+        "Independent project repositories"
+      ],
+      [
+        "Independent project repositories",
+        "Checks and change records"
+      ]
+    ],
+    "workflow": [
+      "Define a shared profile vocabulary and settings.",
+      "Review compatible consumer contracts and ownership boundaries.",
+      "Apply the change in the relevant independent service.",
+      "Verify behavior and record the change before further rollout."
+    ],
+    "use_cases": [
+      "Keep research, direct chat and tool-use model settings consistent.",
+      "Coordinate a model-profile change across model management and agent applications.",
+      "Maintain reproducible development practices across separate repositories."
+    ],
+    "stack": [
+      "Python",
+      "uv",
+      "Hugging Face Hub",
+      "vLLM",
+      "Git",
+      "pytest",
+      "Ruff"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Repo Template",
+    "slug": "repo-template",
+    "overview": "An open-source engineering baseline that gives teams reproducible Python project scaffolding and versioned AI-agent skill packs. It can bring existing projects up to standard without blindly replacing local adaptations.",
+    "design": "Team standards remain the source of truth. Adoption previews managed changes and preserves customized files; professional skills and machine profiles are independent selections.",
+    "architecture": [
+      [
+        "Versioned standards",
+        "CLI and profiles"
+      ],
+      [
+        "CLI and profiles",
+        "New project scaffold"
+      ],
+      [
+        "CLI and profiles",
+        "Existing project adoption"
+      ],
+      [
+        "CLI and profiles",
+        "Agent skill packs"
+      ],
+      [
+        "New project scaffold",
+        "Tests and CI"
+      ],
+      [
+        "Existing project adoption",
+        "Local edit reconciliation"
+      ],
+      [
+        "Agent skill packs",
+        "Coding assistant workflows"
+      ]
+    ],
+    "workflow": [
+      "Choose a machine profile and project adoption mode.",
+      "Preview standards, skills, and affected files.",
+      "Apply approved changes and preserve repository-specific adaptations.",
+      "Run baseline tests and use versioned guidance for future work."
+    ],
+    "use_cases": [
+      "Bootstrap a tested Python service with a repeatable development environment.",
+      "Give a team consistent agent-assisted coding and review workflows.",
+      "Adopt updated conventions without clobbering existing project configurations."
+    ],
+    "stack": [
+      "Python",
+      "uv",
+      "Git",
+      "GitHub Actions",
+      "Azure DevOps",
+      "pytest",
+      "Ruff",
+      "MCP"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Knowledge Graph Ledger",
+    "slug": "knowledge-graph-ledger",
+    "overview": "An evidence retrieval and publication system that turns documents into searchable, citeable passages linked to immutable releases. Knowledge graph and image intelligence experiments extend discovery but are not dependencies of supported retrieval.",
+    "design": "Evidence retrieval is the supported product. Graph extraction and image intelligence are experimental; release boundaries and source references help reproduce an answer.",
+    "architecture": [
+      [
+        "Documents",
+        "Conversion and intake"
+      ],
+      [
+        "Conversion and intake",
+        "Passages and provenance"
+      ],
+      [
+        "Passages and provenance",
+        "Embeddings and immutable release"
+      ],
+      [
+        "Embeddings and immutable release",
+        "Read-only retrieval service"
+      ],
+      [
+        "Read-only retrieval service",
+        "Cited evidence to agent"
+      ],
+      [
+        "Passages and provenance",
+        "Experimental graph extraction"
+      ],
+      [
+        "Experimental graph extraction",
+        "Entity resolution evaluation"
+      ]
+    ],
+    "workflow": [
+      "Convert and review source material with provenance.",
+      "Prepare and publish an immutable evidence release.",
+      "Embed and retrieve passages against the chosen release.",
+      "Return source-linked evidence to people or agents; measure retrieval quality."
+    ],
+    "use_cases": [
+      "Retrieve verifiable context from technical decisions and documents.",
+      "Give an AI assistant a fixed body of evidence it can cite.",
+      "Experiment with local graph extraction and entity resolution separately from supported retrieval."
+    ],
+    "stack": [
+      "Python",
+      "Pydantic",
+      "Docling",
+      "SQLite",
+      "Embedding models",
+      "OpenAI-compatible model interfaces",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Mac Bot Build",
+    "slug": "mac-bot-build",
+    "overview": "Reproducible Apple Silicon inference-node provisioning and maintenance. It builds a native runtime, prepares its management environment and verifies that a machine can operate as a model host.",
+    "design": "Provisioning and runtime management are deliberately separate. Reviewed deployment plans, pinned build inputs and smoke checks help avoid interfering with an active node.",
+    "architecture": [
+      [
+        "Reviewed build inputs",
+        "Provisioning scripts"
+      ],
+      [
+        "Provisioning scripts",
+        "Native llama.cpp build"
+      ],
+      [
+        "Provisioning scripts",
+        "Locked Python environment"
+      ],
+      [
+        "Native llama.cpp build",
+        "ZLlama model manager"
+      ],
+      [
+        "Locked Python environment",
+        "ZLlama model manager"
+      ],
+      [
+        "ZLlama model manager",
+        "Local verification"
+      ],
+      [
+        "Local verification",
+        "Managed node readiness"
+      ]
+    ],
+    "workflow": [
+      "Prepare approved version and build inputs.",
+      "Build the native inference runtime and locked management dependencies.",
+      "Verify the build, accelerator support and smoke-test configuration.",
+      "Register or update the node only after review and readiness checks."
+    ],
+    "use_cases": [
+      "Set up a repeatable model-serving environment on an Apple Silicon Mac.",
+      "Validate a new runtime release before using it for agent work.",
+      "Maintain node tooling without replacing in-use services unexpectedly."
+    ],
+    "stack": [
+      "Shell",
+      "Python",
+      "llama.cpp",
+      "Metal",
+      "Apple Accelerate",
+      "uv",
+      "launchd"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "ZLlama",
+    "slug": "zllama",
+    "overview": "A native llama.cpp router management dashboard and API. It keeps model presets, observed inventory and lifecycle controls available even when inference is not running.",
+    "design": "Explicit runtime ownership prevents a manager from taking over an unrelated process. Saved presets and live observations are distinguished, and changes to loaded models may require an idle reload.",
+    "architecture": [
+      [
+        "Dashboard or API client",
+        "FastAPI manager"
+      ],
+      [
+        "FastAPI manager",
+        "SQLite presets and inventory"
+      ],
+      [
+        "FastAPI manager",
+        "Owned llama.cpp router"
+      ],
+      [
+        "Owned llama.cpp router",
+        "Local GGUF models"
+      ],
+      [
+        "Owned llama.cpp router",
+        "Inference clients"
+      ],
+      [
+        "Owned llama.cpp router",
+        "Runtime observations"
+      ],
+      [
+        "Runtime observations",
+        "FastAPI manager"
+      ]
+    ],
+    "workflow": [
+      "Select a reviewed local model and generation preset.",
+      "Start the owned router and request a model load.",
+      "Check live readiness and use the inference service.",
+      "Unload or update an idle model and retain saved configuration."
+    ],
+    "use_cases": [
+      "Manage local GGUF models without manually rebuilding server commands.",
+      "Compare saved sampling profiles with live model properties.",
+      "Expose local inference to assistants while respecting runtime ownership."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "llama.cpp",
+      "GGUF",
+      "SQLite",
+      "Pydantic",
+      "psutil",
+      "OpenAI-compatible APIs"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "BeautifulSoup MCP",
+    "slug": "beautifulsoup-mcp",
+    "overview": "A structured web extraction and capture service for work that does not need a continuously interactive browser. It can fetch, parse and normalize web content, follow bounded crawls, inspect feeds and collect rendered documents.",
+    "design": "This is primarily an extraction service, not an authenticated browsing session. Bounded results, isolated render contexts and explicit errors allow an agent to distinguish evidence from a failed request.",
+    "architecture": [
+      [
+        "MCP client",
+        "Extraction API"
+      ],
+      [
+        "Extraction API",
+        "HTTP fetch"
+      ],
+      [
+        "Extraction API",
+        "Rendered browser capture"
+      ],
+      [
+        "HTTP fetch",
+        "HTML parsing and normalization"
+      ],
+      [
+        "Rendered browser capture",
+        "HTML parsing and normalization"
+      ],
+      [
+        "HTML parsing and normalization",
+        "Structured text and tables"
+      ],
+      [
+        "Rendered browser capture",
+        "Capture artifacts"
+      ],
+      [
+        "Structured text and tables",
+        "Evidence consumer"
+      ]
+    ],
+    "workflow": [
+      "Request a URL or provide previously captured HTML.",
+      "Fetch or render with bounded request and crawl limits.",
+      "Extract selected structure or readable text and retain capture evidence if requested.",
+      "Return structured results or explicit errors to the calling agent."
+    ],
+    "use_cases": [
+      "Collect documentation from multiple pages for a research task.",
+      "Extract tables or readable article text from captured HTML.",
+      "Save a rendered document for a reproducible evidence trail."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "FastMCP",
+      "Beautiful Soup",
+      "lxml",
+      "Trafilatura",
+      "Playwright",
+      "HTTPX",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Playwright MCP",
+    "slug": "playwright-mcp",
+    "overview": "A controlled browser automation service that exposes deterministic navigation and interaction to MCP clients. The architecture separates the authenticated gateway from an underlying Playwright browser tool server.",
+    "design": "Browser state and fresh accessibility observations guide exact actions. Persistent profiles are optional and scoped; callers must verify results rather than treating a successful tool response as proof of the intended outcome.",
+    "architecture": [
+      [
+        "Authorized MCP client",
+        "Authentication gateway"
+      ],
+      [
+        "Authentication gateway",
+        "Playwright MCP server"
+      ],
+      [
+        "Playwright MCP server",
+        "Chromium browser"
+      ],
+      [
+        "Chromium browser",
+        "Accessibility snapshot"
+      ],
+      [
+        "Accessibility snapshot",
+        "Agent action selection"
+      ],
+      [
+        "Agent action selection",
+        "Playwright MCP server"
+      ],
+      [
+        "Chromium browser",
+        "Captured evidence"
+      ]
+    ],
+    "workflow": [
+      "Open an authorized browser session.",
+      "Observe the current page and identify the relevant control.",
+      "Execute a precise navigation or interaction.",
+      "Take a fresh observation and verify that the desired state was reached."
+    ],
+    "use_cases": [
+      "Interact with web controls through accessible element references.",
+      "Run repeatable browser-based research and validation workflows.",
+      "Retain a scoped browser session when continuity is necessary."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Playwright",
+      "Chromium",
+      "Node.js",
+      "MCP",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Stagehand MCP",
+    "slug": "stagehand-mcp",
+    "overview": "A natural-language browser automation and structured extraction service using self-hosted browser and model infrastructure. It combines inexpensive deterministic reads with model-assisted observation, action planning and extraction.",
+    "design": "Use deterministic operations when sufficient; reserve inference for tasks that benefit from interpretation. Structured extraction, capture artifacts and call telemetry make behavior inspectable.",
+    "architecture": [
+      [
+        "MCP client",
+        "Stagehand service"
+      ],
+      [
+        "Stagehand service",
+        "Deterministic browser reads"
+      ],
+      [
+        "Stagehand service",
+        "Local language model"
+      ],
+      [
+        "Local language model",
+        "Model-assisted action or extraction"
+      ],
+      [
+        "Model-assisted action or extraction",
+        "Chromium browser"
+      ],
+      [
+        "Deterministic browser reads",
+        "Chromium browser"
+      ],
+      [
+        "Chromium browser",
+        "Structured results and captures"
+      ],
+      [
+        "Stagehand service",
+        "Telemetry"
+      ]
+    ],
+    "workflow": [
+      "Read the page before spending model calls.",
+      "Use local inference to interpret a task or extract a specified schema when necessary.",
+      "Execute browser interactions and assess the current page.",
+      "Return structured evidence, optional captures and telemetry."
+    ],
+    "use_cases": [
+      "Extract reliably shaped information from dynamic pages.",
+      "Guide browser actions when selectors alone are insufficient.",
+      "Compare deterministic reading with model-assisted interaction costs."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "FastMCP",
+      "Stagehand",
+      "Chromium",
+      "Beautiful Soup",
+      "OpenTelemetry",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "Z0ey Browser MCP",
+    "slug": "z0ey-browser-mcp",
+    "overview": "A shared browser-session service connecting an agent and human operator around the same Chromium tab. It integrates complementary browser engines and structured extraction, with explicit control transfer.",
+    "design": "The browser maintains one interaction owner at a time. Human takeover and return are explicit; expiration or a fresh observation does not itself grant permission.",
+    "architecture": [
+      [
+        "Agent tools",
+        "Session and control broker"
+      ],
+      [
+        "Human operator",
+        "Session and control broker"
+      ],
+      [
+        "Session and control broker",
+        "Shared Chromium tab"
+      ],
+      [
+        "Stagehand",
+        "Shared Chromium tab"
+      ],
+      [
+        "Playwright",
+        "Shared Chromium tab"
+      ],
+      [
+        "Shared Chromium tab",
+        "Beautiful Soup extraction"
+      ],
+      [
+        "Shared Chromium tab",
+        "Human viewer"
+      ],
+      [
+        "Beautiful Soup extraction",
+        "Evidence consumer"
+      ]
+    ],
+    "workflow": [
+      "Open a scoped browser session for the goal.",
+      "Observe and choose an authorized interaction.",
+      "Pause and transfer control when a human needs to intervene.",
+      "Return the same tab, re-observe and verify the next allowed action."
+    ],
+    "use_cases": [
+      "Collaborate on a web task requiring a human interaction.",
+      "Preserve browser continuity during agent-to-human handoffs.",
+      "Combine exact browser control and structured extraction in one session."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "FastMCP",
+      "Stagehand",
+      "Playwright",
+      "Chromium",
+      "Beautiful Soup",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "System One Hub",
+    "slug": "system-one-hub",
+    "overview": "A framework-agnostic prompt compilation and execution service for decision-oriented language models. It separates native request construction, validation, optional repair and empirical optimization from callers' agent orchestration.",
+    "design": "The service is a prompt engineering and inference gateway, not a general agent orchestration framework. A caller can own the decision prompt and use the same functions over REST or MCP.",
+    "architecture": [
+      [
+        "Application or agent",
+        "REST or MCP interface"
+      ],
+      [
+        "REST or MCP interface",
+        "Prompt compiler"
+      ],
+      [
+        "Prompt compiler",
+        "Structural and semantic validation"
+      ],
+      [
+        "Structural and semantic validation",
+        "Optional repair or optimization"
+      ],
+      [
+        "Optional repair or optimization",
+        "Configured decision model"
+      ],
+      [
+        "Configured decision model",
+        "Native response and evaluation"
+      ],
+      [
+        "Native response and evaluation",
+        "Caller"
+      ]
+    ],
+    "workflow": [
+      "Supply a decision objective or native prompt request.",
+      "Compile and validate the request against the supported contract.",
+      "Optionally repair or empirically optimize the request.",
+      "Execute using an eligible decision model and return the native response."
+    ],
+    "use_cases": [
+      "Build and validate a reusable classification or decision prompt.",
+      "Evaluate an alternative prompt against defined expectations.",
+      "Integrate local decision-model capabilities into another assistant without coupling orchestration."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "FastMCP",
+      "Pydantic",
+      "MCP",
+      "OpenAI-compatible APIs",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  },
+  {
+    "label": "X0X",
+    "slug": "x0x",
+    "overview": "A successor architecture to Z0ey that treats ordinary conversation and tool-using work as one assistant experience. The core design is a single native tool-calling loop with independent evidence verification when the task requires it.",
+    "design": "Accepted architecture direction, not a claim of a complete replacement deployment. Bounded execution and a single permission boundary simplify the earlier multi-role design; extra specialist steps require evidence of value.",
+    "architecture": [
+      [
+        "User",
+        "Single assistant API"
+      ],
+      [
+        "Single assistant API",
+        "Success criteria when needed"
+      ],
+      [
+        "Success criteria when needed",
+        "LangChain tool-calling loop"
+      ],
+      [
+        "LangChain tool-calling loop",
+        "Permission and budget gate"
+      ],
+      [
+        "Permission and budget gate",
+        "Tools and local model"
+      ],
+      [
+        "Tools and local model",
+        "LangChain tool-calling loop"
+      ],
+      [
+        "LangChain tool-calling loop",
+        "Independent evidence verification"
+      ],
+      [
+        "Independent evidence verification",
+        "Verified or partial result"
+      ],
+      [
+        "Single assistant API",
+        "Direct conversational response"
+      ]
+    ],
+    "workflow": [
+      "Determine whether the request needs tools or can be answered directly.",
+      "State success criteria for evidence-bearing work.",
+      "Use a bounded native tool-calling loop and enforce permissions.",
+      "Check each criterion against collected evidence and report verified or partial results."
+    ],
+    "use_cases": [
+      "Handle simple conversations and complex tasks in one assistant model.",
+      "Reduce multi-role orchestration overhead while retaining independent verification.",
+      "Measure tool-calling reliability on local models before adding complexity."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "LangGraph",
+      "LangGraph PostgreSQL checkpoints",
+      "PostgreSQL",
+      "MCP",
+      "Docker Compose"
+    ],
+    "reviewed_at": "2026-12-27T21:58:00Z"
+  }
+]
