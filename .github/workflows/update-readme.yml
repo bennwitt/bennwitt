@@ -9,6 +9,7 @@ on:
     paths:
       - scripts/**
       - tests/**
+      - portfolio/catalog.json
       - .github/workflows/update-readme.yml
 
 permissions:
@@ -37,16 +38,18 @@ jobs:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           PROFILE_PROJECTS_JSON: ${{ secrets.PROFILE_PROJECTS_JSON }}
           GH_LOGIN: bennwitt
+          # List of reviewed public labels explicitly opted into source exports.
+          PROFILE_EXPORT_LABELS: ${{ vars.PROFILE_EXPORT_LABELS }}
         run: python scripts/update_readme.py
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md portfolio/catalog.json portfolio/*.md
           if git diff --cached --quiet; then
-            echo "README unchanged"
+            echo "Portfolio unchanged"
           else
-            git commit -m "chore: refresh profile README"
+            git commit -m "chore: refresh public portfolio"
             git push
           fi

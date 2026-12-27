@@ -11,6 +11,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+try:
+    from . import project_pages
+except ImportError:
+    import project_pages
+
 LOGIN = os.environ.get("GH_LOGIN", "bennwitt")
 README = Path(__file__).resolve().parent.parent / "README.md"
 WINDOW_DAYS = 30
@@ -138,7 +143,7 @@ def replace_section(text: str, name: str, value: str, inline: bool = False) -> s
     return pattern.sub(lambda m: f"{m.group(1)}{sep}{value}{sep}{m.group(2)}", text)
 
 
-def render(text: str, repos: list[dict], approved: dict) -> str:
+def render(text: str, repos: list[dict], approved: dict, page_links: dict | None = None) -> str:
     # If a selected/expired credential unexpectedly hides a previously approved repo, retain
     # the previous full snapshot rather than publishing misleading incomplete statistics.
     if set(approved) - {r["name"] for r in repos}:
@@ -154,6 +159,11 @@ def render(text: str, repos: list[dict], approved: dict) -> str:
     totals = {}
     for number, repo in enumerate(shortlist, 1):
         name, description = project_view(repo, approved, number)
+        entry = approved.get(repo["name"])
+        if entry and page_links and entry["label"] in page_links:
+            label = escape(entry["label"])
+            icon = "🔒 " if repo["isPrivate"] else ""
+            name = f"{icon}**[{label}]({page_links[entry['label']]})**"
         count = count_commits(repo)
         lang = escape((repo.get("primaryLanguage") or {}).get("name", ""))
         last_push = (repo.get("pushedAt") or "")[:10]
@@ -207,13 +217,23 @@ def main() -> None:
             raise AuditUnavailable("private inventory credential is missing")
         approved = load_manifest()
         repos = fetch_repos()
-        text = render(README.read_text(encoding="utf-8"), repos, approved)
+        _, shortlist = rank_projects(repos)
+        pages, links, warnings = project_pages.prepare_pages(
+            README.parent, repos, approved, shortlist, count_commits, NOW, LOGIN,
+            os.environ.get("PROFILE_EXPORT_LABELS", "[]"),
+        )
+        text = render(README.read_text(encoding="utf-8"), repos, approved, links)
+        for path, contents in pages.items():
+            path.write_text(contents, encoding="utf-8")
         README.write_text(text, encoding="utf-8")
+        if warnings:
+            print(f"::warning::{warnings} public export(s) unavailable or invalid; previous reviewed narratives retained.", file=sys.stderr)
         print("Public-safe portfolio regenerated.", file=sys.stderr)
-    except AuditUnavailable as err:
+    except (AuditUnavailable, project_pages.PortfolioInvalid, ValueError) as err:
         # Keep the last verified README and timestamp intact. A failed credential must not
         # replace a full inventory with public-only counts or disclose any API response.
-        message = f"Full profile refresh skipped: {err}. Last verified snapshot retained."
+        reason = str(err) if isinstance(err, AuditUnavailable) else "portfolio publication inputs unavailable or invalid"
+        message = f"Full profile refresh skipped: {reason}. Last verified snapshot retained."
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::warning::{message}", file=sys.stderr)
         else:
