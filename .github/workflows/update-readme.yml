@@ -33,8 +33,9 @@ jobs:
 
       - name: Regenerate README sections
         env:
-          # Public metadata only; no long-lived personal token required.
-          GH_TOKEN: ${{ github.token }}
+          # Read-only inventory credential; checkout continues to use GitHub's built-in write token.
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          PROFILE_PROJECTS_JSON: ${{ secrets.PROFILE_PROJECTS_JSON }}
           GH_LOGIN: bennwitt
         run: python scripts/update_readme.py
 
