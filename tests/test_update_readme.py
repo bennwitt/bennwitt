@@ -48,6 +48,8 @@ class PortfolioTests(unittest.TestCase):
             self.assertNotIn(forbidden, rendered)
         self.assertIn("Reviewed project", rendered)
         self.assertIn("Private project 2", rendered)
+        self.assertIn("| 🔒 **Private project 2** | _Description pending review._ | — | — | — |", rendered)
+        self.assertNotIn("9 commits in 30 days", rendered)
         self.assertIn("https://github.com/"+profile.LOGIN+"/public-project", rendered)
         self.assertIn("**23** default-branch commits", rendered)
         self.assertTrue(rendered.startswith("static\n"))

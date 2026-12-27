@@ -157,9 +157,16 @@ def render(text: str, repos: list[dict], approved: dict) -> str:
         count = count_commits(repo)
         lang = escape((repo.get("primaryLanguage") or {}).get("name", ""))
         last_push = (repo.get("pushedAt") or "")[:10]
-        if number <= 5:
-            lines.append(f"- {name} — {description}<br>\n  <sub>{count} commits in 30 days · last push {last_push}</sub>")
-        table.append(f"| {name} | {description} | {lang} | {count} | {last_push} |")
+        if repo["isPrivate"] and repo["name"] not in approved:
+            # New private projects contribute to aggregate statistics, but no individual
+            # activity, technology or timestamp is published before a curator approves it.
+            if number <= 5:
+                lines.append(f"- {name} — {description}")
+            table.append(f"| {name} | {description} | — | — | — |")
+        else:
+            if number <= 5:
+                lines.append(f"- {name} — {description}<br>\n  <sub>{count} commits in 30 days · last push {last_push}</sub>")
+            table.append(f"| {name} | {description} | {lang} | {count} | {last_push} |")
         connection = repo.get("languages") or {}
         if (connection.get("pageInfo") or {}).get("hasNextPage"):
             raise AuditUnavailable("incomplete language statistics")
