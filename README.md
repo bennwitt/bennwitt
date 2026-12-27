@@ -9,50 +9,94 @@ Most of what lives here is Python aimed at practical AI: serving open models loc
 
 <p align="center"><code>Python</code> · <code>vLLM</code> · <code>MCP servers</code> · <code>Knowledge graphs & RAG</code> · <code>PII redaction</code> · <code>Computer vision</code> · <code>Azure</code></p>
 
+## 🧠 Local-first AI architecture & MLOps
+
+I build a complementary ecosystem of self-hosted AI services, from the inference layer through the agent experience. The point isn't just running an open model; it's building a complete, observable and extensible system around it.
+
+```mermaid
+flowchart LR
+    U["User intent"] --> A["Chat + agent API"]
+    A --> O["Agent orchestration"]
+    O --> I["Local inference"]
+    I --> M["llama.cpp / vLLM"]
+    O --> T["MCP tools"]
+    T --> B["Browser + web automation"]
+    O --> C["Context + retrieval"]
+    C --> K["Evidence + knowledge graphs"]
+    O --> V["Evaluation + verification"]
+    V --> R["Answer + supporting evidence"]
+    P["MLOps: model lifecycle, telemetry, CI/CD"] -.-> I
+    P -.-> O
+```
+
+| Layer | Engineering focus |
+|---|---|
+| **Inference & model operations** | llama.cpp on Apple Silicon and vLLM on GPU hosts; OpenAI-compatible APIs, model selection, lifecycle management and telemetry. |
+| **Agent orchestration** | Python, FastAPI, LangChain and LangGraph for tool-using assistants, bounded execution, clear success criteria and evidence verification. |
+| **Tools & browser interaction** | MCP services with Playwright, Stagehand and BeautifulSoup: deterministic browser operations, natural-language interaction and structured extraction. |
+| **Context & evidence** | Retrieval, semantic and lexical search, knowledge graphs, entity resolution and source-grounded evaluation. |
+| **Developer experience & reliability** | Reproducible environments, Docker Compose, versioned agent skills, CI/CD, regression tests, observability and human approval boundaries. |
+
+The projects below span independent components and experiments rather than one monolithic deployment. I combine open-source building blocks with bespoke engineering so I can own the data, inference and workflow decisions, and evolve each component independently.
+
 ## 🔭 Now building
 <!--START_SECTION:now-->
-- **[repo-template](https://github.com/bennwitt/repo-template)** — CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex.<br>
-  <sub>`Python` · pushed yesterday · 5 open issues</sub>
-- **[cityPrinter3d](https://github.com/bennwitt/cityPrinter3d)** — Turn any patch of the real world into a 3D-printable city — straight from OpenStreetMap<br>
-  <sub>`Python` · pushed 6 months ago</sub>
-- **[velocityView](https://github.com/bennwitt/velocityView)** — Webcam vehicle speed detection and violation logging with YOLOv11, OpenCV, and CUDA. No radar, just painted tick marks on the road.<br>
-  <sub>`Python` · pushed 1 year ago</sub>
+- 🔒 **Z0ey** — Self-hosted chat and agentic research workspace with evidence collection and verification.<br>
+  <sub>282 commits in 30 days · last push 2026-12-21</sub>
+- 🔒 **Bot Hub** — Local model fleet management, deployment profiles and service telemetry.<br>
+  <sub>140 commits in 30 days · last push 2026-12-25</sub>
+- 🔒 **d0zoh Projects** — Shared configuration, integration standards and model lifecycle tooling across the ecosystem.<br>
+  <sub>61 commits in 30 days · last push 2026-12-26</sub>
+- **[Repo Template](https://github.com/bennwitt/repo-template)** — Python project scaffolding, agent skills, development standards and reproducible workflows.<br>
+  <sub>49 commits in 30 days · last push 2026-12-25</sub>
+- 🔒 **Knowledge Graph Ledger** — Evidence-grounded knowledge graphs, entity resolution and extraction evaluation.<br>
+  <sub>39 commits in 30 days · last push 2026-12-17</sub>
 <!--END_SECTION:now-->
 
 ## 📊 At a glance
 <!--START_SECTION:summary-->
-**3** public repos · **1** active this month · **49** commits in the last 30 days · most used: **Python**
+**25** owned repos · **4** public · **21** private · **14** active projects · **687** default-branch commits in the last 30 days
 <!--END_SECTION:summary-->
 
 <p align="center"><img height="165" src="https://streak-stats.demolab.com?user=bennwitt&hide_border=true&theme=tokyonight" alt="Contribution streak"></p>
 
-## 📦 Projects
+## 📦 Projects — The Baker’s Dozen
 <!--START_SECTION:projects-->
-| Project | About | Lang | Last push | Status |
-|---|---|---|---|---|
-| **[repo-template](https://github.com/bennwitt/repo-template)** | CLI that creates and updates Python/uv repos to one standard, plus a versioned catalog of agent skills for Claude Code and Codex. | Python | 2026-12-25 | 🟢 active |
-| **[cityPrinter3d](https://github.com/bennwitt/cityPrinter3d)** | Turn any patch of the real world into a 3D-printable city — straight from OpenStreetMap | Python | 2026-06-19 | ⚪ quiet |
-| **[velocityView](https://github.com/bennwitt/velocityView)** | Webcam vehicle speed detection and violation logging with YOLOv11, OpenCV, and CUDA. No radar, just painted tick marks on the road. | Python | 2025-09-03 | ⚪ quiet |
+| Project | About | Lang | Commits (30d) | Last push |
+|---|---|---|---:|---|
+| 🔒 **Z0ey** | Self-hosted chat and agentic research workspace with evidence collection and verification. | Python | 282 | 2026-12-21 |
+| 🔒 **Bot Hub** | Local model fleet management, deployment profiles and service telemetry. | Python | 140 | 2026-12-25 |
+| 🔒 **d0zoh Projects** | Shared configuration, integration standards and model lifecycle tooling across the ecosystem. | Python | 61 | 2026-12-26 |
+| **[Repo Template](https://github.com/bennwitt/repo-template)** | Python project scaffolding, agent skills, development standards and reproducible workflows. | Python | 49 | 2026-12-25 |
+| 🔒 **Knowledge Graph Ledger** | Evidence-grounded knowledge graphs, entity resolution and extraction evaluation. | Python | 39 | 2026-12-17 |
+| 🔒 **Mac Bot Build** | Reproducible Apple Silicon development and AI-host provisioning. | Python | 21 | 2026-12-26 |
+| 🔒 **ZLlama** | Native llama.cpp server and model lifecycle management for local inference. | Python | 19 | 2026-12-17 |
+| 🔒 **BeautifulSoup MCP** | Structured web extraction, crawling and document capture for AI agents. | Python | 16 | 2026-12-26 |
+| 🔒 **Playwright MCP** | Controlled browser automation and browser-based evidence gathering. | Python | 15 | 2026-12-26 |
+| 🔒 **Stagehand MCP** | Natural-language browser automation with local models and structured extraction. | Python | 15 | 2026-12-26 |
+| 🔒 **Z0ey Browser MCP** | Shared human-and-agent browser sessions and controlled handoffs. | Python | 12 | 2026-12-17 |
+| 🔒 **System One Hub** | Service for developing and evaluating decision-model prompts and responses. | Python | 10 | 2026-12-17 |
+| 🔒 **X0X** | Single-assistant agent architecture with tool use, permissions and independent evidence verification. | Python | 7 | 2026-12-25 |
 <!--END_SECTION:projects-->
 
 ## ⚡ Recent activity
 <!--START_SECTION:activity-->
-- `2026-12-17` **[repo-template](https://github.com/bennwitt/repo-template)** · [Record the upstream refresh in the handoff](https://github.com/bennwitt/repo-template/commit/bfc9ded0033242b72491ffc452073a4efcd361b2)
-- `2026-12-17` **[repo-template](https://github.com/bennwitt/repo-template)** · [Update the development tools, uv_build and the pinned GitHub Actions](https://github.com/bennwitt/repo-template/commit/5fae6d6144b4c6c181cae843b18323421a57afba)
-- `2026-12-17` **[repo-template](https://github.com/bennwitt/repo-template)** · [Give Copilot repositories the merged code-review and tdd skills](https://github.com/bennwitt/repo-template/commit/562210ec0e99ecd466173ec909c67dd3653233e3)
+**686** commits across the **13** featured projects in the last 30 days. Ranked by commits on each repository's default branch, then last push. Counts reflect repository activity, including collaborators and merges, not individual authorship. The profile repository is counted in inventory but excluded from project activity.
 <!--END_SECTION:activity-->
 
 ## 🧰 Languages
 <!--START_SECTION:languages-->
+Language bytes in featured repositories (not hours worked).
+
 ```text
-Python      ████████████████░░░░░░░░   67.2%
-JavaScript  █████░░░░░░░░░░░░░░░░░░░   22.1%
-Shell       █░░░░░░░░░░░░░░░░░░░░░░░    6.1%
-PowerShell  █░░░░░░░░░░░░░░░░░░░░░░░    3.5%
-Batchfile   ░░░░░░░░░░░░░░░░░░░░░░░░    0.5%
-Bicep       ░░░░░░░░░░░░░░░░░░░░░░░░    0.3%
+Python       █████████████████░░░░░░░  71.4%
+JavaScript   ███░░░░░░░░░░░░░░░░░░░░░  10.9%
+TypeScript   ██░░░░░░░░░░░░░░░░░░░░░░  10.0%
+Shell        █░░░░░░░░░░░░░░░░░░░░░░░   3.3%
+CSS          ░░░░░░░░░░░░░░░░░░░░░░░░   1.5%
+HTML         ░░░░░░░░░░░░░░░░░░░░░░░░   1.3%
 ```
 <!--END_SECTION:languages-->
 
 ---
-<p align="center"><sub>Public repositories only. This page regenerates itself daily with GitHub Actions. <!--START_SECTION:updated-->Last refreshed 2026-12-27 12:50 UTC.<!--END_SECTION:updated--></sub></p>
+<p align="center"><sub>Public and private project activity; private projects use reviewed descriptions and no repository links. This page refreshes daily when the private inventory is available. <!--START_SECTION:updated-->Last successful full refresh 2026-12-27 14:18 UTC.<!--END_SECTION:updated--></sub></p>
