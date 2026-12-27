@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/**
+      - tests/**
       - .github/workflows/update-readme.yml
 
 permissions:
@@ -27,21 +28,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Report which token is in use
-        env:
-          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-        run: |
-          if [ -z "$PROFILE_TOKEN" ]; then
-            echo "PROFILE_TOKEN is missing or empty: using GITHUB_TOKEN, public repos only"
-          else
-            echo "PROFILE_TOKEN is set (${#PROFILE_TOKEN} characters)"
-          fi
+      - name: Test public profile refresh
+        run: python -m unittest discover -s tests -v
 
       - name: Regenerate README sections
         env:
-          # PROFILE_TOKEN (a fine-grained PAT with read access to all repos) lets
-          # private repos appear. Without it the default token sees public repos only.
-          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Public metadata only; no long-lived personal token required.
+          GH_TOKEN: ${{ github.token }}
           GH_LOGIN: bennwitt
         run: python scripts/update_readme.py
 
